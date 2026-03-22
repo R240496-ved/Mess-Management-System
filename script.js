@@ -83,6 +83,24 @@ function initApp() {
 
 // ------------------- NAVIGATION ------------------- //
 function setupNavigation() {
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+
+    if (mobileBtn && navLinks) {
+        mobileBtn.addEventListener('click', () => {
+            mobileBtn.classList.toggle('active');
+            navLinks.classList.toggle('nav-active');
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+            if (!e.target.closest('.navbar') && navLinks.classList.contains('nav-active')) {
+                mobileBtn.classList.remove('active');
+                navLinks.classList.remove('nav-active');
+            }
+        });
+    }
+
     document.querySelectorAll('.nav-item[data-target]').forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();
@@ -110,6 +128,14 @@ function switchView(targetId) {
             link.classList.add('active');
         }
     });
+
+    // Close mobile menu on navigate
+    const mobileBtn = document.getElementById('mobileMenuBtn');
+    const navLinks = document.getElementById('navLinks');
+    if (mobileBtn && mobileBtn.classList.contains('active')) {
+        mobileBtn.classList.remove('active');
+        navLinks.classList.remove('nav-active');
+    }
 
     // View specific triggers
     if (targetId === 'feedback-view') {
