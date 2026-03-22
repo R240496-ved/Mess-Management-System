@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Management System - Login</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="auth-body">
+    <div class="auth-wrapper">
+        <div class="auth-card card">
+            <div class="text-center mb-4">
+                <h1 style="color: var(--primary-color); font-size: 2rem; font-weight: 700;">Mess Management</h1>
+                <p class="text-muted">Welcome to Campus Eats</p>
+            </div>
+
+            <!-- Tab Navigation -->
+            <div class="auth-tabs">
+                <button class="auth-tab active" id="tabLogin" onclick="switchAuthView('login')">Login</button>
+                <button class="auth-tab" id="tabSignup" onclick="switchAuthView('signup')">Sign Up</button>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="auth-form active-form">
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" id="loginEmail" class="form-control" placeholder="student@campus.edu" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="loginPassword" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="primary-btn mt-4">Sign In</button>
+            </form>
+
+            <!-- Signup Form -->
+            <form id="signupForm" class="auth-form" style="display: none;">
+                <div id="signupStep1">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" id="signupName" class="form-control" placeholder="John Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email Address</label>
+                        <input type="email" id="signupEmail" class="form-control" placeholder="student@campus.edu" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password</label>
+                        <input type="password" id="signupPassword" class="form-control" placeholder="Create a strong password" required>
+                    </div>
+                    <button type="button" id="sendOtpBtn" class="primary-btn mt-4">Send Verification Email</button>
+                </div>
+
+                <!-- OTP Step (Simulated Email Verification) -->
+                <div id="signupStep2" style="display: none;">
+                    <div class="alert-info mb-4" style="background: rgba(79, 70, 229, 0.1); padding: 12px; border-radius: var(--radius-sm); border: 1px solid var(--primary-color);">
+                        <p style="color: var(--primary-color); font-size: 0.9rem; font-weight: 500;">We've sent a 6-digit confirmation code to your email.</p>
+                    </div>
+                    <div class="form-group">
+                        <label>Verification Code (Enter 123456)</label>
+                        <input type="text" id="signupOtp" class="form-control" placeholder="6-digit code" required maxlength="6">
+                    </div>
+                    <button type="submit" class="primary-btn mt-4">Verify & Create Account</button>
+                    <div class="text-center mt-4">
+                        <a href="#" onclick="switchSignupStep(1)" style="color: var(--text-muted); font-size: 0.9rem;">Back</a>
+                    </div>
+                </div>
+            </form>
+
+            <div id="authErrorMsg" class="text-center mt-4" style="color: var(--danger); font-size: 0.9rem; display: none;"></div>
+        </div>
+    </div>
+
+    <!-- Success Modal Generic -->
+    <div id="successModal" class="modal">
+        <div class="modal-content text-center">
+            <div class="success-icon mb-4">✅</div>
+            <h2 id="successModalTitle">Success!</h2>
+            <button class="primary-btn mt-4" id="closeSuccessModalBtn">Proceed</button>
+        </div>
+    </div>
+
+    <script src="login.js"></script>
+</body>
+</html>

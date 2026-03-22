@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mess Management System Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">Mess Management System</div>
+            <ul class="nav-links">
+                <li><a href="#" class="nav-item active" data-target="home-view">Home</a></li>
+                <li><a href="#" class="nav-item" data-target="canteen-view">Normal Canteen</a></li>
+                <li><a href="#" class="nav-item" data-target="mess-view">Hostel Mess</a></li>
+                <li><a href="#" class="nav-item" data-target="feedback-view">Feedback</a></li>
+                <li><a href="#" class="nav-item" data-target="payment-view">Payment</a></li>
+                <li><a href="#" class="nav-item" id="logoutBtn">Logout</a></li>
+                <li class="nav-switch-container">
+                    <span style="margin-right: 8px; font-size: 0.95rem; font-weight: 500; color: var(--text-muted);">Dark Mode</span>
+                    <label class="switch theme-switch">
+                        <input type="checkbox" id="darkModeToggle">
+                        <span class="slider round"></span>
+                    </label>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Container for SPA Views -->
+    <main class="main-content">
+        
+        <!-- HOME DASHBOARD -->
+        <section id="home-view" class="view active-view">
+            <div class="dashboard-header">
+                <h2>Welcome to Mess Management System</h2>
+                <p>Select a service to get started</p>
+            </div>
+            <div class="home-cards-container">
+                <div class="home-card card" data-target="canteen-view">
+                    <div class="card-icon">🍔</div>
+                    <h3>Normal Canteen</h3>
+                    <p>Order fresh meals, snacks, and beverages with live cart tracking.</p>
+                </div>
+                <div class="home-card card" data-target="mess-view">
+                    <div class="card-icon">🍱</div>
+                    <h3>Hostel Mess</h3>
+                    <p>Manage your daily mess meals: Breakfast, Lunch, and Dinner.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CANTEEN PAGE -->
+        <section id="canteen-view" class="view">
+            <div class="canteen-header mb-4">
+                <h2>Normal Canteen Ordering</h2>
+                <div class="balance-badge">
+                    Canteen Balance: <strong id="monthlyBalanceDisplay">₹0</strong>
+                </div>
+            </div>
+            
+            <div class="dashboard layout-2-col">
+                <div class="menu-section">
+                    <div class="section-header">
+                        <h3>Menu Items</h3>
+                        <button id="repeatLastOrderBtn" class="secondary-btn small-btn" style="display: none;">Repeat Last Order</button>
+                    </div>
+                    <div class="search-container mb-4">
+                        <div class="search-input-wrapper">
+                            <span class="search-icon">🔍</span>
+                            <input type="text" id="canteenSearchInput" class="form-control rounded-search" placeholder="Search for food...">
+                        </div>
+                    </div>
+                    <div class="menu-list" id="menuList"></div>
+                    <div id="noResultsMessage" style="display: none;" class="text-center text-muted mt-4">👉 No items found 😕</div>
+                </div>
+
+                <aside class="cart-section">
+                    <div class="sticky-cart card">
+                        <h3>Order Summary</h3>
+                        <div class="cart-info">
+                            <span id="itemsCount">0 items selected</span>
+                        </div>
+                        <div class="cart-items" id="cartItems">
+                            <div class="empty-cart">No items selected</div>
+                        </div>
+                        <div class="cart-total">
+                            <span>Grand Total:</span>
+                            <span id="grandTotal" class="total-price">₹0</span>
+                        </div>
+                        <button id="placeOrderBtn" class="primary-btn mt-4" disabled>Add to Balance & Order</button>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- HOSTEL MESS PAGE -->
+        <section id="mess-view" class="view">
+            <div class="section-header mb-4" style="display: flex; justify-content: space-between; align-items: center;">
+                <h2>Hostel Mess Module</h2>
+                <div class="balance-badge">
+                    Mess Balance: <strong id="messBalanceDisplay">₹0</strong>
+                </div>
+            </div>
+            
+            <div class="mess-status-card card mb-4">
+                <h3>Today's Meal Plan</h3>
+                <p>Currently Selected: <strong id="currentMealDisplay" class="highlight-text">None</strong></p>
+            </div>
+
+            <div class="meal-selection-grid">
+                <div class="meal-card card" data-meal="Breakfast">
+                    <div class="meal-icon">☕</div>
+                    <h3>Breakfast</h3>
+                    <p>7:30 AM - 9:30 AM</p>
+                    <button class="primary-btn select-meal-btn">Select Breakfast</button>
+                </div>
+                <div class="meal-card card" data-meal="Lunch">
+                    <div class="meal-icon">🍛</div>
+                    <h3>Lunch</h3>
+                    <p>12:30 PM - 2:30 PM</p>
+                    <button class="primary-btn select-meal-btn">Select Lunch</button>
+                </div>
+                <div class="meal-card card" data-meal="Dinner">
+                    <div class="meal-icon">🥘</div>
+                    <h3>Dinner</h3>
+                    <p>7:30 PM - 9:30 PM</p>
+                    <button class="primary-btn select-meal-btn">Select Dinner</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- FEEDBACK PAGE -->
+        <section id="feedback-view" class="view">
+            <div class="dashboard layout-2-col-reverse">
+                
+                <!-- Feedback Form -->
+                <div class="feedback-form-section card">
+                    <h2>Submit Feedback</h2>
+                    <p class="text-muted mb-4">Help us improve the campus food experience.</p>
+                    
+                    <form id="feedbackForm" class="form-layout">
+                        <input type="hidden" id="editFeedbackId" value="">
+                        <div class="form-group">
+                            <label>Rating (1-5 Stars)</label>
+                            <div class="stars form-stars" id="pageStarRating">
+                                <span data-value="1">★</span>
+                                <span data-value="2">★</span>
+                                <span data-value="3">★</span>
+                                <span data-value="4">★</span>
+                                <span data-value="5">★</span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Category</label>
+                            <select id="feedbackCategory" class="form-control">
+                                <option value="Food Quality">Food Quality</option>
+                                <option value="Service">Service</option>
+                                <option value="Pricing">Pricing</option>
+                                <option value="Cleanliness">Cleanliness</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Comment</label>
+                            <textarea id="pageFeedbackComment" class="form-control" rows="4" placeholder="Share your experience..."></textarea>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" id="cancelEditBtn" class="secondary-btn" style="display: none;">Cancel Edit</button>
+                            <button type="submit" id="submitPageFeedbackBtn" class="primary-btn">Submit Feedback</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Feedback List & Stats -->
+                <div class="feedback-stats-section">
+                    <div class="stats-card card mb-4">
+                        <h3>Feedback Overview</h3>
+                        <div class="stats-big">
+                            <span id="averageRatingDisplay">0.0</span> <span class="star-icon">★</span>
+                        </div>
+                        <p class="text-muted">Average Rating</p>
+                    </div>
+
+                    <div class="filter-controls mb-4">
+                        <label>Filter By:</label>
+                        <select id="feedbackFilter" class="form-control inline-select">
+                            <option value="all">All Ratings</option>
+                            <option value="high">High (4-5 Stars)</option>
+                            <option value="low">Low (1-3 Stars)</option>
+                        </select>
+                    </div>
+
+                    <div class="feedback-list" id="feedbackListContainer">
+                        <!-- Feedbacks injected here -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PAYMENT PAGE -->
+        <section id="payment-view" class="view">
+            <div class="section-header mb-4">
+                <h2>Monthly Payment</h2>
+                <p class="text-muted">Settle your combined dues for Canteen and Hostel Mess.</p>
+            </div>
+            <div class="dashboard layout-2-col">
+                <div class="payment-card card mb-4">
+                    <h3>Due Summary</h3>
+                    <div class="cart-item-row mt-4 mb-4" style="font-size: 1.1rem;">
+                        <span>Canteen Due:</span>
+                        <strong id="paymentCanteenDue">₹0</strong>
+                    </div>
+                    <div class="cart-item-row mb-4" style="font-size: 1.1rem;">
+                        <span>Mess Due:</span>
+                        <strong id="paymentMessDue">₹0</strong>
+                    </div>
+                    <hr style="border: none; border-top: 2px dashed var(--border-color); margin: 20px 0;">
+                    <div class="cart-item-row" style="font-size: 1.25rem; font-weight: 700;">
+                        <span>Total Combined Due:</span>
+                        <strong id="paymentTotalDue" class="total-price">₹0</strong>
+                    </div>
+                    <button id="payNowBtn" class="primary-btn mt-4">Pay Now</button>
+                </div>
+                <div class="payment-history-card card">
+                    <h3>Payment History</h3>
+                    <div id="paymentHistoryList" class="cart-items mt-4" style="max-height: 350px;">
+                        <div class="empty-cart">No payment history</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Success Modal Generic -->
+    <div id="successModal" class="modal">
+        <div class="modal-content text-center">
+            <div class="success-icon mb-4">✅</div>
+            <h2 id="successModalTitle">Success!</h2>
+            <p id="successModalMessage" class="text-muted mb-4">Action completed successfully.</p>
+            <button class="primary-btn" id="closeSuccessModalBtn">Done</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
